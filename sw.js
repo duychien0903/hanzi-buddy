@@ -1,11 +1,11 @@
-const CACHE_NAME = 'hanzi-buddy-offline-v5';
+const CACHE_NAME = 'hanzi-buddy-offline-v6';
 const APP_SHELL = [
   './',
   './index.html',
   './styles.css',
   './data.js',
   './data-extra.js',
-  './app.js',
+  './app.js?v=2',
   './manifest.webmanifest',
   './icon.svg'
 ];
