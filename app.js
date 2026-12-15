@@ -102,7 +102,7 @@
       if(quality==='hard'){next.interval=Math.max(1,Math.round(next.interval*.8));next.ease=Math.max(1.3,previous.ease-.15);}
       next.due=now()+next.interval*86400000;next.known=quality==='easy'||quality==='good';
     }
-    next.last=now();state.cards[word.id]=next;persist();
+    next.last=now();state.cards[word.id]=next;persist();return next;
   }
   $('knowWord').addEventListener('click',()=>{schedule(currentLessonWord(),'good');notify('Tốt lắm — thẻ sẽ quay lại theo lịch ôn.');advanceWord();renderUnitButtons();});
   $('againWord').addEventListener('click',()=>{schedule(currentLessonWord(),'again');notify('Đã đưa thẻ vào danh sách ôn sớm.');advanceWord();renderUnitButtons();});
@@ -163,9 +163,9 @@
   }
   document.querySelectorAll('[data-rating]').forEach(button=>button.addEventListener('click',()=>{
     if(!quizLocked||!quizCurrent)return;
-    schedule(quizCurrent,button.dataset.rating);$('ratingRow').hidden=true;$('nextQuestion').disabled=false;
-    const waits={again:'10 phút',hard:'1 ngày',good:'1 ngày',easy:'2 ngày'};
-    notify(`Đã lên lịch ôn lại sau ${waits[button.dataset.rating]}.`);renderDashboard();renderStats();
+    const scheduled=schedule(quizCurrent,button.dataset.rating);$('ratingRow').hidden=true;$('nextQuestion').disabled=false;
+    const delay=scheduled.due-now();const wait=delay<3600000?'khoảng 10 phút':`khoảng ${Math.max(1,Math.round(delay/86400000))} ngày`;
+    notify(`Đã lên lịch ôn lại sau ${wait}.`);renderDashboard();renderStats();
   }));
   $('quizMode').addEventListener('change',()=>{quizAt=0;renderQuestion()});$('playPrompt').addEventListener('click',()=>quizCurrent&&speak(quizCurrent.han));
   $('nextQuestion').addEventListener('click',()=>{quizAt++;renderQuestion()});
@@ -203,7 +203,7 @@
   window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;$('installBtn').hidden=false});
   $('installBtn').addEventListener('click',async()=>{if(!installPrompt){notify(/iPad|iPhone|iPod/.test(navigator.userAgent)?'Nhấn Chia sẻ → Thêm vào màn hình chính.':'Mở menu trình duyệt ⋮ → Cài đặt ứng dụng / Thêm vào màn hình chính.');return;}installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installBtn').hidden=true});
   window.addEventListener('appinstalled',()=>notify('Đã cài Hanzi Buddy trên thiết bị!'));
-  window.addEventListener('online',()=>{$('networkBadge').textContent='● Đã đồng bộ nội dung';});
+  window.addEventListener('online',()=>{$('networkBadge').textContent='● Có kết nối mạng';});
   window.addEventListener('offline',()=>{$('networkBadge').textContent='● Đang offline';});
   if(!navigator.onLine)$('networkBadge').textContent='● Đang offline';
   if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{$('networkBadge').textContent='● Sẵn sàng offline';}).catch(()=>{$('networkBadge').textContent='● Offline chưa sẵn sàng';});
