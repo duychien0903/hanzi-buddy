@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="116" fill="#6156d9"/>
+  <circle cx="256" cy="256" r="184" fill="#fff" opacity=".1"/>
+  <text x="256" y="306" text-anchor="middle" font-family="serif" font-size="210" font-weight="700" fill="#fff">汉</text>
+  <circle cx="386" cy="386" r="48" fill="#d5f17e"/>
+  <path d="m365 386 14 14 29-31" fill="none" stroke="#3b3972" stroke-linecap="round" stroke-linejoin="round" stroke-width="12"/>
+</svg>

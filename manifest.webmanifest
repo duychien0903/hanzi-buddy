@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Hanzi Buddy — Học tiếng Trung",
+  "short_name": "Hanzi Buddy",
+  "description": "Khóa học tiếng Trung nhập môn offline với từ vựng, ngữ pháp, hội thoại và ôn tập cách quãng.",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f6f7fb",
+  "theme_color": "#f6f7fb",
+  "categories": ["education", "language"],
+  "icons": [
+    {"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
